@@ -9,3 +9,5 @@ dist/
 /.crew/
 /local:/
 /xd:/
+
+.projectmem/
