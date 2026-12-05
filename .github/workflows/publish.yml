@@ -5,6 +5,11 @@ on:
     workflows: [ "Create Release", "Auto-Sync Skills" ]
     types: [ completed ]
   workflow_dispatch:
+    inputs:
+      diagnose_oidc:
+        description: "Check the npm OIDC token exchange without publishing"
+        type: boolean
+        default: false
 
 jobs:
   publish:
@@ -75,6 +80,22 @@ jobs:
             echo "Stripped _authToken from $NPMRC"
           fi
 
+      - name: Diagnose OIDC token exchange
+        if: inputs.diagnose_oidc
+        run: |
+          set -euo pipefail
+          if [ -z "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] || [ -z "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then
+            echo "::error::id-token: write is not available in this job"
+            exit 1
+          fi
+          URL="${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=npm%3Aregistry.npmjs.org"
+          ID_TOKEN=$(curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" -H "Accept: application/json" "$URL" | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).value')
+          node -e 'const p=JSON.parse(Buffer.from(process.argv[1].split(".")[1],"base64url")); console.log(JSON.stringify({aud:p.aud,sub:p.sub,repository:p.repository,repository_id:p.repository_id,workflow_ref:p.workflow_ref,job_workflow_ref:p.job_workflow_ref,event_name:p.event_name,ref:p.ref},null,2))' "$ID_TOKEN"
+          PACKAGE_NAME=$(node -p "require('./package.json').name")
+          CODE=$(curl -sS -o /tmp/exchange.json -w '%{http_code}' -X POST -H "Authorization: Bearer $ID_TOKEN" -H "Accept: application/json" "https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/$PACKAGE_NAME")
+          echo "exchange HTTP $CODE"
+          node -e 'const b=JSON.parse(require("fs").readFileSync("/tmp/exchange.json","utf8")); console.log(JSON.stringify({message:b.message,error:b.error,code:b.code,tokenReceived:Boolean(b.token)},null,2))'
+
       - name: Publish to npm
-        if: steps.version_check.outputs.skip != 'true'
-        run: npm publish --provenance --access public
+        if: steps.version_check.outputs.skip != 'true' && !inputs.diagnose_oidc
+        run: npm publish --provenance --access public --loglevel verbose
