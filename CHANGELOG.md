@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v4.1.67] - 2026-12-06
+### :bug: Bug Fixes
+- [`2c41238`](https://github.com/FrancoStino/opencode-skills-collection/commit/2c4123851c71b982b772b2776d768144855b4a97) - **skill-pointer**: resolve nested category vault paths *(commit by [@FrancoStino](https://github.com/FrancoStino))*
+
+### :wrench: Chores
+- [`35f9963`](https://github.com/FrancoStino/opencode-skills-collection/commit/35f99636897e06657d951da2cb9013e562cdce23) - ignore project memory directory *(commit by [@FrancoStino](https://github.com/FrancoStino))*
+- [`411a050`](https://github.com/FrancoStino/opencode-skills-collection/commit/411a050a35bbce43f11ab6e4abf1391a19a602b8) - sync skills and bump version to v4.1.67 *(commit by [@github-actions[bot]](https://github.com/apps/github-actions))*
+
+
 ## [v4.1.66] - 2026-12-05
 ### :wrench: Chores
 - [`bf17f3f`](https://github.com/FrancoStino/opencode-skills-collection/commit/bf17f3f38e3294caa0c5083a2ad5c3d92c8f84ad) - sync skills and bump version to v4.1.66 *(commit by [@github-actions[bot]](https://github.com/apps/github-actions))*
@@ -4495,3 +4504,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [v4.1.64]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.63...v4.1.64
 [v4.1.65]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.64...v4.1.65
 [v4.1.66]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.65...v4.1.66
+[v4.1.67]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.66...v4.1.67
