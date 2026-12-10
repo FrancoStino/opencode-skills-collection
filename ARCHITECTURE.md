@@ -63,9 +63,9 @@
 - Used by: `src/skill-pointer/index.ts`
 
 **Pointer Generator:**
-- Purpose: Write lightweight `SKILL.md` pointer files into `~/.config/opencode/skills/` — one pointer per category listing all skills and vault path
+- Purpose: Write lightweight `SKILL.md` pointer files into `~/.config/opencode/skills/` — one pointer per installed category, resolving nested bundles to their real vault directory and listing only skills that exist; a category name installed in two directories keeps the shallower name and gives the other a path-derived name (for example `ai-ml--app-builder`)
 - Location: `src/skill-pointer/pointer-generator.ts`
-- Contains: `generatePointers()`, `buildPointerContent()` (Markdown with frontmatter, skill list, load instructions)
+- Contains: `generatePointers()`, `scanInstalledSkills()`, `buildCategoryGroups()`, `buildPointerContent()` (Markdown with frontmatter, skill list, load instructions)
 - Depends on: `src/constants/constants.ts`, `src/utils/fs.utils.ts`
 - Used by: `src/skill-pointer/index.ts`
 
@@ -94,7 +94,7 @@
 5. `filterIndex()` removes skills matching excluded risk levels or IDs — `src/skill-pointer/skill-risk-filter.ts`
 6. `installSkillsToVault()` syncs skill folders from `bundled-skills/` into `~/.config/opencode/skill-libraries/<category>/`, removing stale skills not in the filtered index — `src/skill-pointer/vault-installer.ts`
 7. `applySkillPatches()` applies regex find/replace patches from config to installed SKILL.md files — `src/skill-pointer/skill-patcher.ts`
-8. `generatePointers()` writes category pointer folders (`<category>-category-pointer/SKILL.md`) into `~/.config/opencode/skills/`, cleaning up stale pointer directories — `src/skill-pointer/pointer-generator.ts`
+8. `generatePointers()` resolves each installed skill to its real category directory, writes category pointer folders (`<category>-category-pointer/SKILL.md`) into `~/.config/opencode/skills/`, and cleans up stale pointer directories — `src/skill-pointer/pointer-generator.ts`
 
 **CI Content Scanning (build time):**
 

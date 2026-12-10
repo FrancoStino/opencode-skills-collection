@@ -4,6 +4,55 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v4.1.71] - 2026-12-10
+### :wrench: Chores
+- [`002a347`](https://github.com/FrancoStino/opencode-skills-collection/commit/002a3477ce2eb569a20ab9cb7ff98db7997997d6) - sync skills and bump version to v4.1.71 *(commit by [@github-actions[bot]](https://github.com/apps/github-actions))*
+
+
+## [v4.1.70] - 2026-12-09
+### :wrench: Chores
+- [`8a77f97`](https://github.com/FrancoStino/opencode-skills-collection/commit/8a77f97aded8787c969c185f8488a8e74a0c4225) - sync skills and bump version to v4.1.70 *(commit by [@github-actions[bot]](https://github.com/apps/github-actions))*
+
+
+## [v4.1.69] - 2026-12-08
+### :wrench: Chores
+- [`9d9b5b6`](https://github.com/FrancoStino/opencode-skills-collection/commit/9d9b5b6d071cdc442386de2204f147dede67e3b0) - sync skills and bump version to v4.1.69 *(commit by [@github-actions[bot]](https://github.com/apps/github-actions))*
+
+
+## [v4.1.68] - 2026-12-07
+### :wrench: Chores
+- [`0d910bf`](https://github.com/FrancoStino/opencode-skills-collection/commit/0d910bff2f9ad58023e4e9401c9b6b3d223c8f7a) - sync skills and bump version to v4.1.68 *(commit by [@github-actions[bot]](https://github.com/apps/github-actions))*
+
+
+## [v4.1.67] - 2026-12-06
+### :bug: Bug Fixes
+- [`2c41238`](https://github.com/FrancoStino/opencode-skills-collection/commit/2c4123851c71b982b772b2776d768144855b4a97) - **skill-pointer**: resolve nested category vault paths *(commit by [@FrancoStino](https://github.com/FrancoStino))*
+
+### :wrench: Chores
+- [`35f9963`](https://github.com/FrancoStino/opencode-skills-collection/commit/35f99636897e06657d951da2cb9013e562cdce23) - ignore project memory directory *(commit by [@FrancoStino](https://github.com/FrancoStino))*
+- [`411a050`](https://github.com/FrancoStino/opencode-skills-collection/commit/411a050a35bbce43f11ab6e4abf1391a19a602b8) - sync skills and bump version to v4.1.67 *(commit by [@github-actions[bot]](https://github.com/apps/github-actions))*
+
+
+## [v4.1.66] - 2026-12-05
+### :wrench: Chores
+- [`bf17f3f`](https://github.com/FrancoStino/opencode-skills-collection/commit/bf17f3f38e3294caa0c5083a2ad5c3d92c8f84ad) - sync skills and bump version to v4.1.66 *(commit by [@github-actions[bot]](https://github.com/apps/github-actions))*
+
+
+## [v4.1.65] - 2026-12-04
+### :wrench: Chores
+- [`0a0f2f5`](https://github.com/FrancoStino/opencode-skills-collection/commit/0a0f2f585ed2f55dc6ff9bc2f0e687d4316f5b9b) - sync skills and bump version to v4.1.65 *(commit by [@github-actions[bot]](https://github.com/apps/github-actions))*
+
+
+## [v4.1.64] - 2026-12-03
+### :wrench: Chores
+- [`b94ba49`](https://github.com/FrancoStino/opencode-skills-collection/commit/b94ba49e028bd32adcbddc1d3362a9b88ba408b6) - sync skills and bump version to v4.1.64 *(commit by [@github-actions[bot]](https://github.com/apps/github-actions))*
+
+
+## [v4.1.63] - 2026-12-02
+### :wrench: Chores
+- [`bba865c`](https://github.com/FrancoStino/opencode-skills-collection/commit/bba865c6757f47debaabd0ea3b3992cade0631b2) - sync skills and bump version to v4.1.63 *(commit by [@github-actions[bot]](https://github.com/apps/github-actions))*
+
+
 ## [v4.1.62] - 2026-12-01
 ### :wrench: Chores
 - [`4717078`](https://github.com/FrancoStino/opencode-skills-collection/commit/4717078616d09b757cd0d08ec835f0acb56a94c3) - sync skills and bump version to v4.1.62 *(commit by [@github-actions[bot]](https://github.com/apps/github-actions))*
@@ -4471,3 +4520,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [v4.1.60]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.59...v4.1.60
 [v4.1.61]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.60...v4.1.61
 [v4.1.62]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.61...v4.1.62
+[v4.1.63]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.62...v4.1.63
+[v4.1.64]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.63...v4.1.64
+[v4.1.65]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.64...v4.1.65
+[v4.1.66]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.65...v4.1.66
+[v4.1.67]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.66...v4.1.67
+[v4.1.68]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.67...v4.1.68
+[v4.1.69]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.68...v4.1.69
+[v4.1.70]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.69...v4.1.70
+[v4.1.71]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.70...v4.1.71

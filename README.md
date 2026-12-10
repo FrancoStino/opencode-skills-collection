@@ -93,8 +93,23 @@ After the first startup, your `~/.config/opencode/` directory looks like this:
     │   ├── laravel-expert/
     │   │   └── SKILL.md
     │   └── ...
+    ├── code-quality/
+    │   ├── clean-code/
+    │   │   └── SKILL.md
+    │   └── super-code/               ← nested bundle
+    │       ├── SKILL.md
+    │       └── java/
+    │           └── SKILL.md
     └── ...
 ```
+
+A category can be nested inside another category (for example `code-quality/super-code`).
+Pointers always point at the directory that actually contains the skill, not at an assumed
+`skill-libraries/<category>` path.
+
+If the same category name exists in two directories, the shallower directory keeps
+`<category>-category-pointer` and the other gets a path-derived pointer name such as
+`ai-ml--app-builder-category-pointer`.
 
 ---
 
