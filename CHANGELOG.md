@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v5.0.0] - 2026-12-10
+### :bug: Bug Fixes
+- [`4306a09`](https://github.com/FrancoStino/opencode-skills-collection/commit/4306a0976434ec44062a798bf36093c79a839833) - **ci**: authenticate branch sync with workflow token *(commit by [@FrancoStino](https://github.com/FrancoStino))*
+
+### :wrench: Chores
+- [`28384cc`](https://github.com/FrancoStino/opencode-skills-collection/commit/28384cc1d6c194735bbc3cf441407969e37e64fd) - **deps**: bump hashgraph-online/ai-plugin-scanner-action *(commit by [@dependabot[bot]](https://github.com/apps/dependabot))*
+- [`9c3ec2d`](https://github.com/FrancoStino/opencode-skills-collection/commit/9c3ec2d5fad61a2009aefe1515d5fa3e849d9cd7) - **deps**: bump actions/checkout from 4.2.2 to 7.0.1 *(commit by [@dependabot[bot]](https://github.com/apps/dependabot))*
+- [`5fb1d1b`](https://github.com/FrancoStino/opencode-skills-collection/commit/5fb1d1bf7cfb76353f5ca700f052c8d7abd5d90a) - **deps**: bump hashgraph-online/ai-plugin-scanner-action *(commit by [@dependabot[bot]](https://github.com/apps/dependabot))*
+- [`80ee6e3`](https://github.com/FrancoStino/opencode-skills-collection/commit/80ee6e308c328babbaa13c2344470b86b3883cdd) - bump version to v5.0.0 *(commit by [@github-actions[bot]](https://github.com/apps/github-actions))*
+
+
 ## [v4.1.71] - 2026-12-10
 ### :wrench: Chores
 - [`002a347`](https://github.com/FrancoStino/opencode-skills-collection/commit/002a3477ce2eb569a20ab9cb7ff98db7997997d6) - sync skills and bump version to v4.1.71 *(commit by [@github-actions[bot]](https://github.com/apps/github-actions))*
@@ -4529,3 +4540,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [v4.1.69]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.68...v4.1.69
 [v4.1.70]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.69...v4.1.70
 [v4.1.71]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.70...v4.1.71
+[v5.0.0]: https://github.com/FrancoStino/opencode-skills-collection/compare/v4.1.71...v5.0.0
