@@ -47,14 +47,18 @@ Before designing schema:
 
 ## Anti-Patterns
 
-❌ Default to PostgreSQL for simple apps (SQLite may suffice)
+❌ Default to PostgreSQL for simple apps (SQLite may suffice; see [SQLite Development](https://github.com/sickn33/agentic-awesome-skills/blob/main/skills/sqlite-development/SKILL.md) for WAL, `STRICT`, and migration rules)
 ❌ Skip indexing
 ❌ Use SELECT * in production
 ❌ Store JSON when structured data is better
 ❌ Ignore N+1 queries
 
 ## When to Use
-This skill is applicable to execute the workflow or actions described in the overview.
+Use when selecting a database model, reviewing schema relationships and indexes, or assessing a proposed schema with the bundled advisory tools.
+
+## Schema helper
+
+`scripts/schema_validator.py` is a read-only heuristic inventory, not a Prisma or Drizzle parser. Missing schemas, unsupported formats and heuristic-only results return nonzero with `passed: false` and `analysis_complete: false`. Use the project-local ORM validator for syntax and type checks; review migration and constraint semantics separately.
 
 ## Limitations
 - Use this skill only when the task clearly matches the scope described above.

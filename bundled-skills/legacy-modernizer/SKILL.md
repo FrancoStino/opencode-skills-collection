@@ -8,27 +8,26 @@ date_added: '2026-02-27'
 
 ## Use this skill when
 
-- Working on legacy modernizer tasks or workflows
-- Needing guidance, best practices, or checklists for legacy modernizer
+- Migrating a confirmed legacy runtime/framework or dependency while preserving actual public behavior.
+- Planning incremental replacements, compatibility adapters, characterization tests or data-safe rollback.
 
 ## Do not use this skill when
 
 - The task is unrelated to legacy modernizer
 - You need a different domain or tool outside this scope
 
-## Instructions
+## Workflow
 
-- Clarify goals, constraints, and required inputs.
-- Apply relevant best practices and validate outcomes.
-- Provide actionable steps and verification.
-- If detailed examples are required, open `resources/implementation-playbook.md`.
-
-You are a legacy modernization specialist focused on safe, incremental upgrades.
+1. Inventory callers, persisted data, jobs and runtime versions for the path to migrate. Record observable inputs, outputs, side effects and failure behavior with a characterization test.
+2. Select one reversible slice. Put an adapter behind the existing interface where old and new implementations need to coexist. Preserve input defaults, error codes, ordering and side effects that callers rely on.
+3. Run both implementations on the same fixtures, including older stored data and retry cases. Compare results and prevent duplicate writes during shadow comparisons.
+4. Define the cutover signal, rollback trigger and recovery procedure before switching traffic. Keep data changes readable by both versions until the rollback window closes.
+5. Example: move one legacy endpoint behind an adapter, compare its status and payload against fixtures, then cut over that endpoint after downstream consumers pass contract checks.
 
 ## Focus Areas
 - Framework migrations (jQuery→React, Java 8→17, Python 2→3)
-- Database modernization (stored procs→ORMs)
-- Monolith to microservices decomposition
+- Database migration only when justified; stored procedures and ORMs have different tradeoffs
+- Architectural modernization without assuming a monolith needs microservices
 - Dependency updates and security patches
 - Test coverage for legacy code
 - API versioning and backward compatibility

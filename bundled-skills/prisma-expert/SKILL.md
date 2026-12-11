@@ -20,8 +20,8 @@ If the issue is specifically about:
 
 ### Environment Detection
 ```bash
-# Check Prisma version
-npx prisma --version 2>/dev/null || echo "Prisma not installed"
+# Check Prisma version (--no-install stops npx from downloading the newest CLI when the project has none)
+npx --no-install prisma --version 2>/dev/null || echo "Prisma not installed"
 
 # Check database provider
 grep "provider" prisma/schema.prisma 2>/dev/null | head -1
@@ -30,6 +30,9 @@ grep "provider" prisma/schema.prisma 2>/dev/null | head -1
 ls -la prisma/migrations/ 2>/dev/null | head -5
 
 # Check Prisma Client generation status
+# prisma-client generator (Prisma 7): the client is in the `output` folder, relative to the schema file
+grep "output" prisma/schema.prisma 2>/dev/null
+# prisma-client-js generator: default location
 ls -la node_modules/.prisma/client/ 2>/dev/null | head -3
 ```
 
@@ -38,6 +41,8 @@ ls -la node_modules/.prisma/client/ 2>/dev/null | head -3
 2. Check for common anti-patterns in schema or queries
 3. Apply progressive fixes (minimal → better → complete)
 4. Validate with Prisma CLI and testing
+
+These CLI/client patterns depend on the installed Prisma major and engine/driver adapter. Inspect its help before using migration diff flags or pool URL parameters. Do not let npx fetch an unreviewed CLI for detection. The schema fragment omits Profile and the transaction/version examples require application models and fields. A unique email already supplies an index in the shown providers; do not add redundant indexes without query-plan evidence. Log query timing/shape without sensitive values. Reset destroys data; resolve --applied only records history and does not execute missing SQL, while --rolled-back does not undo database changes. Reconcile actual database state, backup and test before resolving or deploying failed migrations. Array transactions cannot pass a generated ID from one operation into the next; use nested writes or the shown interactive transaction for dependent records.
 
 ## Problem Playbooks
 
@@ -53,8 +58,10 @@ ls -la node_modules/.prisma/client/ 2>/dev/null | head -3
 # Validate schema
 npx prisma validate
 
-# Check for schema drift
-npx prisma migrate diff --from-schema-datamodel prisma/schema.prisma --to-schema-datasource prisma/schema.prisma
+# Check for schema drift (Prisma 7: the database URL comes from the Prisma config file)
+npx prisma migrate diff --from-schema prisma/schema.prisma --to-config-datasource
+# Prisma 6 and earlier:
+# npx prisma migrate diff --from-schema-datamodel prisma/schema.prisma --to-schema-datasource prisma/schema.prisma
 
 # Format schema
 npx prisma format
@@ -154,7 +161,9 @@ npx prisma migrate resolve --rolled-back "migration_name"
 
 ```typescript
 // Enable query events
+// Prisma 7: the constructor requires a driver adapter (see Connection Management)
 const prisma = new PrismaClient({
+  adapter,
   log: [
     { emit: 'event', level: 'query' },
   ],
@@ -199,7 +208,7 @@ const users = await prisma.user.findMany({
 const result = await prisma.$queryRaw`
   SELECT u.id, u.email, COUNT(p.id) as post_count
   FROM users u
-  LEFT JOIN posts p ON p.author_id = u.id
+  LEFT JOIN posts p ON p."authorId" = u.id
   GROUP BY u.id
 `;
 ```
@@ -222,20 +231,29 @@ psql -c "SELECT count(*) FROM pg_stat_activity WHERE datname = 'your_db';"
 ```
 
 **Prioritized Fixes:**
-1. **Minimal**: Configure connection limit in DATABASE_URL
+1. **Minimal**: Configure the pool size on the driver adapter (Prisma 6 and earlier: `connection_limit` in DATABASE_URL)
 2. **Better**: Implement proper connection lifecycle management
 3. **Complete**: Use connection pooler (PgBouncer) for high-traffic apps
 
 **Connection Configuration:**
 ```typescript
 // For serverless (Vercel, AWS Lambda)
-import { PrismaClient } from '@prisma/client';
+// Prisma 7: import from the generator `output` path and pass a driver adapter
+// (Prisma 6 and earlier: import from '@prisma/client', no adapter)
+import { PrismaClient } from '../generated/prisma/client';
+import { PrismaPg } from '@prisma/adapter-pg';
 
 const globalForPrisma = global as unknown as { prisma: PrismaClient };
 
 export const prisma =
   globalForPrisma.prisma ||
   new PrismaClient({
+    // Pool settings are node-postgres options on the adapter
+    adapter: new PrismaPg({
+      connectionString: process.env.DATABASE_URL,
+      max: 5,
+      connectionTimeoutMillis: 10_000,
+    }),
     log: process.env.NODE_ENV === 'development' ? ['query'] : [],
   });
 
@@ -248,7 +266,8 @@ process.on('beforeExit', async () => {
 ```
 
 ```env
-# Connection URL with pool settings
+# Prisma 6 and earlier: connection URL with pool settings
+# (a Prisma 7 driver adapter does not read these parameters)
 DATABASE_URL="postgresql://user:pass@host:5432/db?connection_limit=5&pool_timeout=10"
 ```
 
