@@ -20,15 +20,42 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-      - name: Sync skills
+      - name: Resolve upstream release
+        id: upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(gh api repos/sickn33/agentic-awesome-skills/releases/latest --jq .tag_name)
+          SHA=$(gh api "repos/sickn33/agentic-awesome-skills/commits/$TAG" --jq .sha)
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "Upstream release: $TAG ($SHA)"
+      - name: Checkout upstream snapshot
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: sickn33/agentic-awesome-skills
+          ref: ${{ steps.upstream.outputs.sha }}
+          path: upstream-skills
+          persist-credentials: false
+      - name: Sync skills and index
         run: |
           rm -rf bundled-skills
-          bunx agentic-awesome-skills --path "$GITHUB_WORKSPACE/bundled-skills"
-      - name: Download skills_index.json from upstream
-        run: |
-          curl -fsSL \
-            "https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main/skills_index.json" \
-            -o skills_index.json
+          mkdir bundled-skills
+          bun -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const index = JSON.parse(fs.readFileSync("upstream-skills/skills_index.json", "utf8"));
+            const ids = new Set();
+            for (const entry of index) {
+              if (!/^[a-zA-Z0-9._-]+$/.test(entry.id) || entry.id === "." || entry.id === ".." || ids.has(entry.id)) throw new Error(`Invalid or duplicate skill ID: ${entry.id}`);
+              ids.add(entry.id);
+              const source = path.resolve("upstream-skills", entry.path);
+              const root = path.resolve("upstream-skills/skills") + path.sep;
+              if (!source.startsWith(root) || !fs.existsSync(path.join(source, "SKILL.md"))) throw new Error(`Invalid skill path: ${entry.path}`);
+              fs.cpSync(source, path.join("bundled-skills", entry.id), { recursive: true });
+            }
+          '
+          cp upstream-skills/skills_index.json skills_index.json
           bun -e "JSON.parse(require('fs').readFileSync('skills_index.json','utf8'))"
           echo "✅ skills_index.json valid ($(wc -c < skills_index.json) bytes)"
       - name: Install dependencies and build
@@ -57,7 +84,7 @@ jobs:
           echo "new_version=$NEW_VERSION" >> $GITHUB_OUTPUT
 
           git add bundled-skills skills_index.json package.json
-          git commit -m "chore: sync skills and bump version to $NEW_VERSION"
+          git commit -m "chore: sync skills and bump version to $NEW_VERSION" -m "Upstream: ${{ steps.upstream.outputs.tag }} (${{ steps.upstream.outputs.sha }})"
           git tag $NEW_VERSION
 
           MAX_RETRIES=5
