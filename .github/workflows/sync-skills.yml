@@ -41,20 +41,7 @@ jobs:
         run: |
           rm -rf bundled-skills
           mkdir bundled-skills
-          bun -e '
-            const fs = require("node:fs");
-            const path = require("node:path");
-            const index = JSON.parse(fs.readFileSync("upstream-skills/skills_index.json", "utf8"));
-            const ids = new Set();
-            for (const entry of index) {
-              if (!/^[a-zA-Z0-9._-]+$/.test(entry.id) || entry.id === "." || entry.id === ".." || ids.has(entry.id)) throw new Error(`Invalid or duplicate skill ID: ${entry.id}`);
-              ids.add(entry.id);
-              const source = path.resolve("upstream-skills", entry.path);
-              const root = path.resolve("upstream-skills/skills") + path.sep;
-              if (!source.startsWith(root) || !fs.existsSync(path.join(source, "SKILL.md"))) throw new Error(`Invalid skill path: ${entry.path}`);
-              fs.cpSync(source, path.join("bundled-skills", entry.id), { recursive: true });
-            }
-          '
+          bun scripts/ci-copy-skills.mjs upstream-skills bundled-skills
           cp upstream-skills/skills_index.json skills_index.json
           bun -e "JSON.parse(require('fs').readFileSync('skills_index.json','utf8'))"
           echo "✅ skills_index.json valid ($(wc -c < skills_index.json) bytes)"
@@ -75,6 +62,9 @@ jobs:
       - name: Bump version and push
         id: bump
         if: steps.check_changes.outputs.changes == 'true' && github.ref == 'refs/heads/main'
+        env:
+          UPSTREAM_TAG: ${{ steps.upstream.outputs.tag }}
+          UPSTREAM_SHA: ${{ steps.upstream.outputs.sha }}
         run: |
           # Trova il tag stabile precedente (escludi beta) per il changelog
           PREVIOUS_STABLE=$(git tag --list 'v*' | grep -v 'beta' | sort -V | tail -1)
@@ -84,7 +74,7 @@ jobs:
           echo "new_version=$NEW_VERSION" >> $GITHUB_OUTPUT
 
           git add bundled-skills skills_index.json package.json
-          git commit -m "chore: sync skills and bump version to $NEW_VERSION" -m "Upstream: ${{ steps.upstream.outputs.tag }} (${{ steps.upstream.outputs.sha }})"
+          git commit -m "chore: sync skills and bump version to $NEW_VERSION" -m "Upstream: $UPSTREAM_TAG ($UPSTREAM_SHA)"
           git tag $NEW_VERSION
 
           MAX_RETRIES=5
