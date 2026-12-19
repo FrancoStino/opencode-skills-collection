@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v5.0.7] - 2026-12-19
+### :wrench: Chores
+- [`385c211`](https://github.com/FrancoStino/opencode-skills-collection/commit/385c21172cfdb055a90e0fa2bb861bcbaaf8ef6f) - sync skills and bump version to v5.0.7 *(commit by [@github-actions[bot]](https://github.com/apps/github-actions))*
+
+
 ## [v5.0.6] - 2026-12-18
 ### :wrench: Chores
 - [`9cb4fc5`](https://github.com/FrancoStino/opencode-skills-collection/commit/9cb4fc58f028fa06a7417af1d61fad6e9239d135) - sync skills and bump version to v5.0.6 *(commit by [@github-actions[bot]](https://github.com/apps/github-actions))*
@@ -4580,3 +4585,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [v5.0.4]: https://github.com/FrancoStino/opencode-skills-collection/compare/v5.0.3...v5.0.4
 [v5.0.5]: https://github.com/FrancoStino/opencode-skills-collection/compare/v5.0.4...v5.0.5
 [v5.0.6]: https://github.com/FrancoStino/opencode-skills-collection/compare/v5.0.5...v5.0.6
+[v5.0.7]: https://github.com/FrancoStino/opencode-skills-collection/compare/v5.0.6...v5.0.7
